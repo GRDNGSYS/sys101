@@ -6,13 +6,19 @@
   <title>Final Semester One Scores — Matrix</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #fefce8;
       --surface: #ffffff;
-      --border: #e2e8f0;
+      --border: #fde68a;
       --text: #1e293b;
       --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --sun-50: #fefce8;
+      --sun-100: #fef9c3;
+      --sun-200: #fef08a;
+      --sun-400: #facc15;
+      --sun-500: #eab308;
+      --sun-600: #ca8a04;
+      --sun-700: #a16207;
+      --sun-dark: #422006;
     }
 
     * { box-sizing: border-box; }
@@ -20,7 +26,8 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, #fefce8 0%, #fef9c3 100%);
+      min-height: 100vh;
       color: var(--text);
       padding: 1.5rem 1rem 3rem;
     }
@@ -30,23 +37,44 @@
       margin: 0 auto;
     }
 
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .sunflower-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid var(--sun-400);
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     h1 {
-      margin: 0 0 0.25rem;
+      margin: 0 0 0.2rem;
       font-size: 1.5rem;
+      color: var(--sun-dark);
     }
 
     .subtitle {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 0.92rem;
+      margin: 0;
+      color: #713f12;
+      font-size: 0.9rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.15rem 1.25rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(202, 138, 4, 0.08);
       margin-bottom: 1.25rem;
     }
 
@@ -61,24 +89,29 @@
       display: block;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #334155;
+      color: #422006;
       margin-bottom: 0.3rem;
     }
 
     input, select {
       width: 100%;
       padding: 0.52rem 0.6rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
       font-size: 0.9rem;
       color: var(--text);
-      background: #ffffff;
+      background: #fffef7;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--sun-400);
+      border-color: var(--sun-500);
     }
 
     button {
       padding: 0.55rem 0.95rem;
       border: none;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
@@ -90,41 +123,45 @@
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--sun-400);
+      color: var(--sun-dark);
       height: 38px;
+      border: 1px solid var(--sun-500);
     }
 
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--sun-500); }
 
     .btn-indigo {
-      background: #4f46e5;
-      color: #ffffff;
+      background: #fef08a;
+      color: var(--sun-dark);
       height: 38px;
+      border: 1px solid var(--sun-400);
     }
 
-    .btn-indigo:hover:not(:disabled) { background: #4338ca; }
+    .btn-indigo:hover:not(:disabled) { background: var(--sun-400); }
 
     .btn-att {
-      background: #0284c7;
-      color: #ffffff;
+      background: #fde047;
+      color: var(--sun-dark);
+      border: 1px solid var(--sun-500);
     }
 
-    .btn-att:hover:not(:disabled) { background: #0369a1; }
+    .btn-att:hover:not(:disabled) { background: var(--sun-400); }
 
     .btn-export {
-      background: #0f766e;
+      background: var(--sun-600);
       color: #ffffff;
     }
 
-    .btn-export:hover:not(:disabled) { background: #115e59; }
+    .btn-export:hover:not(:disabled) { background: var(--sun-700); }
 
     .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
+      background: var(--sun-100);
+      color: var(--sun-dark);
+      border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+    .btn-secondary:hover:not(:disabled) { background: var(--sun-200); }
 
     .btn-danger-sm {
       background: #fee2e2;
@@ -161,21 +198,22 @@
     }
 
     .cat-pill {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
+      background: var(--sun-50);
+      color: var(--sun-dark);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0.42rem 0.85rem;
       font-size: 0.84rem;
       font-weight: 600;
     }
 
-    .cat-pill:hover:not(:disabled) { background: #e2e8f0; }
+    .cat-pill:hover:not(:disabled) { background: var(--sun-100); }
 
     .cat-pill.active {
-      background: #1e293b;
-      color: #ffffff;
-      border-color: #1e293b;
+      background: var(--sun-400);
+      color: var(--sun-dark);
+      border-color: var(--sun-600);
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.2);
     }
 
     .plus-pill {
@@ -183,21 +221,21 @@
       height: 34px;
       padding: 0;
       border-radius: 999px;
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px dashed #94a3b8;
+      background: var(--sun-50);
+      color: var(--sun-dark);
+      border: 1px dashed var(--sun-600);
       font-size: 1.05rem;
       line-height: 1;
     }
 
     .plus-pill:hover:not(:disabled) {
-      background: #f8fafc;
+      background: var(--sun-100);
       border-style: solid;
     }
 
     .status-bar {
       font-size: 0.84rem;
-      color: var(--muted);
+      color: #713f12;
       margin-bottom: 0.75rem;
       display: flex;
       justify-content: space-between;
@@ -223,14 +261,14 @@
       position: sticky;
       top: 0;
       z-index: 2;
-      background: #f8fafc;
-      color: #475569;
+      background: var(--sun-50);
+      color: var(--sun-dark);
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       padding: 0.65rem 0.5rem;
       border-bottom: 1px solid var(--border);
-      border-right: 1px solid #eef2f6;
+      border-right: 1px solid #fef08a;
       text-align: center;
       min-width: 82px;
     }
@@ -241,12 +279,12 @@
       text-align: left;
       padding-left: 0.85rem;
       min-width: 230px;
-      background: #f8fafc;
+      background: var(--sun-100);
       border-right: 1px solid var(--border);
     }
 
     table.matrix th.sum-col {
-      background: #f1f5f9;
+      background: var(--sun-100);
       min-width: 76px;
     }
 
@@ -255,13 +293,13 @@
       font-size: 0.7rem;
       font-weight: 500;
       text-transform: none;
-      color: var(--muted);
+      color: #713f12;
       margin-top: 0.15rem;
     }
 
     .th-del {
       background: transparent;
-      color: #94a3b8;
+      color: #a16207;
       padding: 0 3px;
       font-size: 0.72rem;
     }
@@ -270,14 +308,14 @@
 
     table.matrix td {
       padding: 0.55rem 0.45rem;
-      border-bottom: 1px solid #f1f5f9;
-      border-right: 1px solid #f8fafc;
+      border-bottom: 1px solid #fef9c3;
+      border-right: 1px solid #fefce8;
       text-align: center;
       font-size: 0.88rem;
       background: #ffffff;
     }
 
-    table.matrix tr:hover td { background: #fafcff; }
+    table.matrix tr:hover td { background: #fffef5; }
 
     table.matrix td.sticky-left {
       position: sticky;
@@ -289,11 +327,12 @@
       border-right: 1px solid var(--border);
     }
 
-    table.matrix tr:hover td.sticky-left { background: #fafcff; }
+    table.matrix tr:hover td.sticky-left { background: #fffef5; }
 
     table.matrix td.sum-col {
-      background: #fafafa;
+      background: #fefce8;
       font-weight: 600;
+      color: var(--sun-dark);
     }
 
     .score-input {
@@ -319,7 +358,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(66, 32, 6, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -331,13 +370,14 @@
 
     .modal {
       background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 12px;
       width: 100%;
       max-width: 840px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 1.4rem;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 14px 34px rgba(66, 32, 6, 0.2);
     }
 
     .modal-sm { max-width: 480px; }
@@ -349,7 +389,7 @@
       margin-bottom: 1rem;
     }
 
-    .modal-header h2 { margin: 0; font-size: 1.15rem; }
+    .modal-header h2 { margin: 0; font-size: 1.15rem; color: var(--sun-dark); }
 
     .rollcall-top {
       display: grid;
@@ -360,11 +400,12 @@
     }
 
     .att-summary {
-      background: #f8fafc;
+      background: var(--sun-50);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.6rem 0.85rem;
       font-size: 0.84rem;
+      color: var(--sun-dark);
       margin-bottom: 0.85rem;
       display: flex;
       justify-content: space-between;
@@ -386,10 +427,10 @@
     }
 
     .rollcall-table th {
-      background: #f8fafc;
+      background: var(--sun-50);
       font-size: 0.75rem;
       text-transform: uppercase;
-      color: #475569;
+      color: var(--sun-dark);
     }
 
     .rollcall-footer {
@@ -427,8 +468,32 @@
 </head>
 <body>
   <div class="container">
-    <h1>Final Semester One Scores</h1>
-    <p class="subtitle">Perf. (10%) · Coursework (10%) · Homework (10%) · Quizzes (20%) · Project (10%) · Final Exam (40%) · Attendance (78 days TOTAL)</p>
+    <div class="brand-header">
+      <div class="sunflower-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#facc15" stroke="#ca8a04" stroke-width="1.5">
+            <ellipse cx="32" cy="11" rx="6" ry="9" />
+            <ellipse cx="32" cy="53" rx="6" ry="9" />
+            <ellipse cx="11" cy="32" rx="9" ry="6" />
+            <ellipse cx="53" cy="32" rx="9" ry="6" />
+            <ellipse cx="17.1" cy="17.1" rx="6" ry="9" transform="rotate(-45 17.1 17.1)" />
+            <ellipse cx="46.9" cy="46.9" rx="6" ry="9" transform="rotate(-45 46.9 46.9)" />
+            <ellipse cx="46.9" cy="17.1" rx="6" ry="9" transform="rotate(45 46.9 17.1)" />
+            <ellipse cx="17.1" cy="46.9" rx="6" ry="9" transform="rotate(45 17.1 46.9)" />
+          </g>
+          <circle cx="32" cy="32" r="11" fill="#78350f" stroke="#451a03" stroke-width="1.8" />
+          <circle cx="29" cy="29" r="1.4" fill="#fde047" />
+          <circle cx="35" cy="29" r="1.4" fill="#fde047" />
+          <circle cx="32" cy="34" r="1.4" fill="#fde047" />
+          <circle cx="29" cy="36" r="1.2" fill="#fde047" />
+          <circle cx="35" cy="36" r="1.2" fill="#fde047" />
+        </svg>
+      </div>
+      <div>
+        <h1>Final Semester One Scores</h1>
+        <p class="subtitle">Perf. (10%) · Coursework (10%) · Homework (10%) · Quizzes (20%) · Project (10%) · Final Exam (40%) · Attendance (78 days TOTAL)</p>
+      </div>
+    </div>
 
     <!-- Clean Top Add-Student Bar -->
     <div class="card">
@@ -1071,204 +1136,3 @@
       const baseId = Date.now();
       const newRecords = rows.map((tr, idx) => {
         const sidRaw = tr.getAttribute("data-student-id");
-        const studentId = Number(sidRaw) || sidRaw;
-        return {
-          recordId: baseId + idx,
-          studentId,
-          date,
-          status: tr.querySelector('select[data-role="status"]').value,
-          note: tr.querySelector('input[data-role="note"]').value.trim()
-        };
-      });
-
-      const targetIds = new Set(newRecords.map(r => String(r.studentId)));
-      attendance = attendance
-        .filter(a => !(targetIds.has(String(a.studentId)) && String(a.date) === String(date)))
-        .concat(newRecords);
-
-      const updatedStudents = newRecords
-        .map(r => recalculateAttendanceTotals(r.studentId))
-        .filter(Boolean);
-
-      saveAllCache();
-      renderAll();
-
-      try {
-        setBusy(true, `Saving ${yr === "ALL" ? "all" : yr} attendance for ${date}...`);
-        await sendToSheet({
-          action: "saveYearAttendance",
-          date,
-          records: newRecords,
-          students: updatedStudents
-        });
-        setBusy(false, `Saved attendance for ${yr === "ALL" ? "all classes" : yr} on ${date}.`);
-      } catch (err) {
-        setBusy(false, `Saved locally (Sync error: ${err.message})`);
-      }
-    });
-
-    /* Student CRUD & Sync */
-    studentForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (isBusy) return;
-
-      const no = Number(document.getElementById("studentNo").value);
-      const fullName = document.getElementById("fullName").value.trim();
-      const nickname = document.getElementById("nickname").value.trim();
-      const year = document.getElementById("yearLevel").value;
-
-      const newStudent = {
-        id: Date.now(),
-        no,
-        fullName,
-        nickname,
-        year,
-        daysLate: 0,
-        daysExcused: 0,
-        daysAbsent: 0,
-        performance: 0,
-        coursework: 0,
-        homework: 0,
-        quizzes: 0,
-        project: 0,
-        finalExam: 0
-      };
-      newStudent.finalGrade = calcFinal(newStudent);
-      newStudent.letter = getLetterGrade(newStudent.finalGrade);
-
-      students.push(newStudent);
-      saveAllCache();
-      studentForm.reset();
-      document.getElementById("yearLevel").value = year;
-      renderAll();
-
-      try {
-        setBusy(true, `Saving ${newStudent.fullName} to Google Sheets...`);
-        await sendToSheet({ action: "add", student: newStudent });
-        setBusy(false, `Saved ${newStudent.fullName} to Google Sheets.`);
-      } catch (err) {
-        setBusy(false, `Saved locally (Sync error: ${err.message})`);
-      }
-    });
-
-    async function deleteStudent(id) {
-      if (isBusy) return;
-      const st = students.find(s => String(s.id) === String(id));
-      if (!st || !confirm(`Delete ${st.fullName} (${st.year})?`)) return;
-
-      students = students.filter(s => String(s.id) !== String(id));
-      tasks = tasks.filter(t => String(t.studentId) !== String(id));
-      attendance = attendance.filter(a => String(a.studentId) !== String(id));
-      saveAllCache();
-      renderAll();
-
-      try {
-        setBusy(true, `Deleting ${st.fullName}...`);
-        await sendToSheet({ action: "delete", id: st.id });
-        setBusy(false, `Deleted ${st.fullName}.`);
-      } catch (err) {
-        setBusy(false, `Deleted locally (Sync error: ${err.message})`);
-      }
-    }
-
-    async function clearAllStudents() {
-      if (isBusy || students.length === 0) return;
-      if (!confirm("Delete all students, tasks, and attendance?")) return;
-
-      students = [];
-      tasks = [];
-      attendance = [];
-      taskColumns = [];
-      saveAllCache();
-      renderAll();
-
-      try {
-        setBusy(true, "Clearing Google Sheets...");
-        await sendToSheet({ action: "clear" });
-        setBusy(false, "Cleared all records.");
-      } catch (err) {
-        setBusy(false, `Cleared locally (Sync error: ${err.message})`);
-      }
-    }
-
-    async function sendToSheet(payload) {
-      const res = await fetch(WEB_APP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Sheet sync failed");
-      return data;
-    }
-
-    async function loadFromSheet() {
-      renderAll();
-      setBusy(true, "Syncing with Google Sheets...");
-      try {
-        const res = await fetch(WEB_APP_URL);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Failed to load sheet data");
-
-        if (Array.isArray(data.students)) students = data.students;
-        if (Array.isArray(data.tasks)) {
-          tasks = data.tasks;
-          // Rebuild any task columns from existing Google Sheet tasks if missing locally
-          const existingKeys = new Set(taskColumns.map(c => `${c.category}::${c.title}::${c.maxScore}`));
-          tasks.forEach(t => {
-            const k = `${t.category}::${t.title}::${t.maxScore || 10}`;
-            if (!existingKeys.has(k)) {
-              const colId = `col-${t.category}-${encodeURIComponent(t.title)}`;
-              taskColumns.push({
-                colId,
-                category: t.category,
-                title: t.title,
-                maxScore: Number(t.maxScore) || 10,
-                date: t.date || "",
-                year: "ALL"
-              });
-              existingKeys.add(k);
-            }
-          });
-        }
-        if (Array.isArray(data.attendance)) attendance = data.attendance;
-
-        saveAllCache();
-        renderAll();
-        setBusy(false, `Synced with Google Sheets (${students.length} student${students.length === 1 ? "" : "s"}).`);
-      } catch (err) {
-        renderAll();
-        setBusy(false, `Showing cached data (${err.message}).`);
-      }
-    }
-
-    function exportCSV() {
-      const rows = [[
-        "No", "Full Name", "Nickname", "Year Level",
-        "Late (78)", "Excused (78)", "Absent (78)",
-        "Perf. (10%)", "Coursework (10%)", "Homework (10%)",
-        "Quizzes (20%)", "Project (10%)", "Final Exam (40%)",
-        "Final Grade", "Letter", "Status"
-      ]];
-      students.forEach(s => {
-        const fg = calcFinal(s);
-        rows.push([
-          s.no ?? "", `"${s.fullName}"`, `"${s.nickname || ""}"`, s.year,
-          s.daysLate ?? 0, s.daysExcused ?? 0, s.daysAbsent ?? 0,
-          s.performance ?? 0, s.coursework ?? 0, s.homework ?? 0,
-          s.quizzes ?? 0, s.project ?? 0, s.finalExam ?? 0,
-          fg, getLetterGrade(fg), fg >= 60 ? "Passed" : "Needs Support"
-        ]);
-      });
-      const csv = rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "semester-one-scores.csv";
-      a.click();
-    }
-
-    loadFromSheet();
-  </script>
-</body>
-</html>
