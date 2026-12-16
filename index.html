@@ -9,7 +9,7 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: #f4f6f9;
       color: #1e293b;
-      max-width: 900px;
+      max-width: 980px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
@@ -24,7 +24,7 @@
     }
     .form-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
       gap: 0.75rem;
       align-items: end;
     }
@@ -74,14 +74,14 @@
     }
     .pass { background: #dcfce7; color: #166534; }
     .fail { background: #fee2e2; color: #991b1b; }
-    @media (max-width: 650px) {
+    @media (max-width: 750px) {
       .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <h1>Student Grading System</h1>
-  <p class="subtitle">Add students, select their year level, and record scores.</p>
+  <p class="subtitle">Add students, select their year level, and record written and performance grades.</p>
 
   <div class="card">
     <form id="studentForm" class="form-grid">
@@ -99,8 +99,12 @@
         </select>
       </div>
       <div>
-        <label for="score">Score (0–100)</label>
-        <input type="number" id="score" min="0" max="100" placeholder="85" required />
+        <label for="writtenScore">Written Score (0–100)</label>
+        <input type="number" id="writtenScore" min="0" max="100" placeholder="85" required />
+      </div>
+      <div>
+        <label for="performanceScore">Performance (0–100)</label>
+        <input type="number" id="performanceScore" min="0" max="100" placeholder="90" required />
       </div>
       <button type="submit" class="btn-primary">+ Add</button>
     </form>
@@ -129,7 +133,9 @@
         <tr>
           <th>Student Name</th>
           <th>Year Level</th>
-          <th>Score</th>
+          <th>Written</th>
+          <th>Performance</th>
+          <th>Final Grade</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
@@ -139,12 +145,16 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "student_grades_v1";
+    const STORAGE_KEY = "student_grades_v2";
     let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
     const form = document.getElementById("studentForm");
     const tbody = document.getElementById("gradeTableBody");
     const filterYear = document.getElementById("filterYear");
+
+    function calcFinal(s) {
+      return Math.round(((s.written + s.performance) / 2) * 10) / 10;
+    }
 
     function saveAndRender() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
@@ -158,14 +168,17 @@
         : students.filter(s => s.year === selectedYear);
 
       tbody.innerHTML = filtered.length === 0
-        ? `<tr><td colspan="5" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
+        ? `<tr><td colspan="7" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
         : filtered.map((s) => {
-            const passed = s.score >= 60;
+            const finalGrade = calcFinal(s);
+            const passed = finalGrade >= 60;
             return `
               <tr>
                 <td><strong>${s.name}</strong></td>
                 <td>${s.year}</td>
-                <td>${s.score}%</td>
+                <td>${s.written}%</td>
+                <td>${s.performance}%</td>
+                <td><strong>${finalGrade}%</strong></td>
                 <td><span class="badge ${passed ? "pass" : "fail"}">${passed ? "Passed" : "Needs Support"}</span></td>
                 <td><button type="button" class="btn-delete" onclick="deleteStudent(${s.id})">Delete</button></td>
               </tr>
@@ -179,44 +192,11 @@
         id: Date.now(),
         name: document.getElementById("studentName").value.trim(),
         year: document.getElementById("yearLevel").value,
-        score: Number(document.getElementById("score").value)
+        written: Number(document.getElementById("writtenScore").value),
+        performance: Number(document.getElementById("performanceScore").value)
       });
       form.reset();
       saveAndRender();
     });
 
-    function deleteStudent(id) {
-      const student = students.find(s => s.id === id);
-      if (!student) return;
-      if (confirm(`Delete ${student.name} (${student.year})?`)) {
-        students = students.filter(s => s.id !== id);
-        saveAndRender();
-      }
-    }
-
-    function clearAllStudents() {
-      if (students.length === 0) return;
-      if (confirm("Delete all student records? This cannot be undone.")) {
-        students = [];
-        saveAndRender();
-      }
-    }
-
-    function exportCSV() {
-      const rows = [["Student Name", "Year Level", "Score", "Status"]];
-      students.forEach(s => {
-        rows.push([`"${s.name}"`, s.year, s.score, s.score >= 60 ? "Passed" : "Needs Support"]);
-      });
-      const csv = rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "student-grades.csv";
-      a.click();
-    }
-
-    filterYear.addEventListener("change", renderTable);
-    renderTable();
-  </script>
-</body>
-</html>
+    function deleteStudent(
