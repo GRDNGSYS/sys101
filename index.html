@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Grading System</title>
+  <title>Final Semester One Grading System</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #f4f6f9;
       color: #1e293b;
-      max-width: 980px;
+      max-width: 1180px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
     h1 { margin-bottom: 0.25rem; }
-    p.subtitle { color: #64748b; margin-top: 0; }
+    p.subtitle { color: #64748b; margin-top: 0; font-size: 0.95rem; }
     .card {
       background: #ffffff;
       padding: 1.25rem;
@@ -22,13 +22,19 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       margin-bottom: 1.5rem;
     }
-    .form-grid {
+    .student-row {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      grid-template-columns: 2fr 1fr;
       gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr) auto;
+      gap: 0.65rem;
       align-items: end;
     }
-    label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.3rem; }
+    label { font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.3rem; color: #334155; }
     input, select {
       width: 100%;
       padding: 0.55rem;
@@ -44,7 +50,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-primary { background: #2563eb; color: white; }
+    .btn-primary { background: #2563eb; color: white; height: 39px; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-export { background: #0f766e; color: white; font-size: 0.85rem; }
     .btn-clear { background: #e2e8f0; color: #334155; font-size: 0.85rem; }
@@ -63,50 +69,76 @@
       display: flex;
       gap: 0.5rem;
     }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f8fafc; font-size: 0.85rem; text-transform: uppercase; color: #475569; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
+    th { background: #f8fafc; font-size: 0.78rem; text-transform: uppercase; color: #475569; }
     .badge {
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
     }
     .pass { background: #dcfce7; color: #166534; }
     .fail { background: #fee2e2; color: #991b1b; }
-    @media (max-width: 750px) {
-      .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 850px) {
+      .student-row, .scores-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .student-row, .scores-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <h1>Student Grading System</h1>
-  <p class="subtitle">Written Score = 90% · Performance = 10%</p>
+  <h1>Final Semester One Scores</h1>
+  <p class="subtitle">Performance (10%) · Coursework (10%) · Homework (10%) · Quizzes / Tests (20%) · Project (10%) · Final Exam (40%)</p>
 
   <div class="card">
-    <form id="studentForm" class="form-grid">
-      <div>
-        <label for="studentName">Student Name</label>
-        <input type="text" id="studentName" placeholder="e.g., Alex Rivera" required />
+    <form id="studentForm">
+      <div class="student-row">
+        <div>
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="e.g., Alex Rivera" required />
+        </div>
+        <div>
+          <label for="yearLevel">Year Level</label>
+          <select id="yearLevel">
+            <option value="Year 9">Year 9</option>
+            <option value="Year 10">Year 10</option>
+            <option value="Year 11">Year 11</option>
+            <option value="Year 12">Year 12</option>
+          </select>
+        </div>
       </div>
-      <div>
-        <label for="yearLevel">Year Level</label>
-        <select id="yearLevel">
-          <option value="Year 9">Year 9</option>
-          <option value="Year 10">Year 10</option>
-          <option value="Year 11">Year 11</option>
-          <option value="Year 12">Year 12</option>
-        </select>
+
+      <div class="scores-grid">
+        <div>
+          <label for="performance">Performance (10%)</label>
+          <input type="number" id="performance" min="0" max="100" step="0.1" placeholder="0–100" required />
+        </div>
+        <div>
+          <label for="coursework">Coursework (10%)</label>
+          <input type="number" id="coursework" min="0" max="100" step="0.1" placeholder="0–100" required />
+        </div>
+        <div>
+          <label for="homework">Homework (10%)</label>
+          <input type="number" id="homework" min="0" max="100" step="0.1" placeholder="0–100" required />
+        </div>
+        <div>
+          <label for="quizzes">Quizzes / Tests (20%)</label>
+          <input type="number" id="quizzes" min="0" max="100" step="0.1" placeholder="0–100" required />
+        </div>
+        <div>
+          <label for="project">Project (10%)</label>
+          <input type="number" id="project" min="0" max="100" step="0.1" placeholder="0–100" required />
+        </div>
+        <div>
+          <label for="finalExam">Final Exam (40%)</label>
+          <input type="number" id="finalExam" min="0" max="100" step="0.1" placeholder="0–100" required />
+        </div>
+        <button type="submit" class="btn-primary">+ Add</button>
       </div>
-      <div>
-        <label for="writtenScore">Written Score (90%)</label>
-        <input type="number" id="writtenScore" min="0" max="100" placeholder="85" required />
-      </div>
-      <div>
-        <label for="performanceScore">Performance (10%)</label>
-        <input type="number" id="performanceScore" min="0" max="100" placeholder="90" required />
-      </div>
-      <button type="submit" class="btn-primary">+ Add</button>
     </form>
   </div>
 
@@ -128,24 +160,30 @@
       </div>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Student Name</th>
-          <th>Year Level</th>
-          <th>Written (90%)</th>
-          <th>Performance (10%)</th>
-          <th>Final Grade</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="gradeTableBody"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Year</th>
+            <th>Perf. (10%)</th>
+            <th>Coursework (10%)</th>
+            <th>Homework (10%)</th>
+            <th>Quizzes (20%)</th>
+            <th>Project (10%)</th>
+            <th>Final Exam (40%)</th>
+            <th>Final Grade</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="gradeTableBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "student_grades_v3";
+    const STORAGE_KEY = "semester_one_grades_v1";
     let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
     const form = document.getElementById("studentForm");
@@ -153,7 +191,13 @@
     const filterYear = document.getElementById("filterYear");
 
     function calcFinal(s) {
-      const weighted = (s.written * 0.9) + (s.performance * 0.1);
+      const weighted =
+        (s.performance * 0.10) +
+        (s.coursework * 0.10) +
+        (s.homework * 0.10) +
+        (s.quizzes * 0.20) +
+        (s.project * 0.10) +
+        (s.finalExam * 0.40);
       return Math.round(weighted * 10) / 10;
     }
 
@@ -169,7 +213,7 @@
         : students.filter(s => s.year === selectedYear);
 
       tbody.innerHTML = filtered.length === 0
-        ? `<tr><td colspan="7" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
+        ? `<tr><td colspan="11" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
         : filtered.map((s) => {
             const finalGrade = calcFinal(s);
             const passed = finalGrade >= 60;
@@ -177,8 +221,12 @@
               <tr>
                 <td><strong>${s.name}</strong></td>
                 <td>${s.year}</td>
-                <td>${s.written}%</td>
                 <td>${s.performance}%</td>
+                <td>${s.coursework}%</td>
+                <td>${s.homework}%</td>
+                <td>${s.quizzes}%</td>
+                <td>${s.project}%</td>
+                <td>${s.finalExam}%</td>
                 <td><strong>${finalGrade}%</strong></td>
                 <td><span class="badge ${passed ? "pass" : "fail"}">${passed ? "Passed" : "Needs Support"}</span></td>
                 <td><button type="button" class="btn-delete" onclick="deleteStudent(${s.id})">Delete</button></td>
@@ -193,8 +241,12 @@
         id: Date.now(),
         name: document.getElementById("studentName").value.trim(),
         year: document.getElementById("yearLevel").value,
-        written: Number(document.getElementById("writtenScore").value),
-        performance: Number(document.getElementById("performanceScore").value)
+        performance: Number(document.getElementById("performance").value),
+        coursework: Number(document.getElementById("coursework").value),
+        homework: Number(document.getElementById("homework").value),
+        quizzes: Number(document.getElementById("quizzes").value),
+        project: Number(document.getElementById("project").value),
+        finalExam: Number(document.getElementById("finalExam").value)
       });
       form.reset();
       saveAndRender();
@@ -218,16 +270,38 @@
     }
 
     function exportCSV() {
-      const rows = [["Student Name", "Year Level", "Written (90%)", "Performance (10%)", "Final Grade", "Status"]];
+      const rows = [[
+        "Student Name",
+        "Year Level",
+        "Performance (10%)",
+        "Coursework (10%)",
+        "Homework (10%)",
+        "Quizzes / Tests (20%)",
+        "Project (10%)",
+        "Final Exam (40%)",
+        "Final Grade",
+        "Status"
+      ]];
       students.forEach(s => {
         const finalGrade = calcFinal(s);
-        rows.push([`"${s.name}"`, s.year, s.written, s.performance, finalGrade, finalGrade >= 60 ? "Passed" : "Needs Support"]);
+        rows.push([
+          `"${s.name}"`,
+          s.year,
+          s.performance,
+          s.coursework,
+          s.homework,
+          s.quizzes,
+          s.project,
+          s.finalExam,
+          finalGrade,
+          finalGrade >= 60 ? "Passed" : "Needs Support"
+        ]);
       });
       const csv = rows.map(r => r.join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "student-grades.csv";
+      a.download = "final-semester-one-scores.csv";
       a.click();
     }
 
