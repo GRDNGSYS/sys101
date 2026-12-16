@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Final Semester One Grading System</title>
+  <title>Final Semester One Scores</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #f4f6f9;
       color: #1e293b;
-      max-width: 1260px;
+      max-width: 1440px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
@@ -24,7 +24,13 @@
     }
     .student-row {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 90px 2fr 1.2fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .attendance-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
       margin-bottom: 0.85rem;
     }
@@ -77,9 +83,9 @@
       min-height: 1.2rem;
     }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 980px; }
-    th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
-    th { background: #f8fafc; font-size: 0.78rem; text-transform: uppercase; color: #475569; }
+    table { width: 100%; border-collapse: collapse; min-width: 1280px; }
+    th, td { text-align: left; padding: 0.7rem 0.55rem; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    th { background: #f8fafc; font-size: 0.76rem; text-transform: uppercase; color: #475569; }
     .badge {
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
@@ -89,33 +95,56 @@
     }
     .pass { background: #dcfce7; color: #166534; }
     .fail { background: #fee2e2; color: #991b1b; }
-    @media (max-width: 850px) {
-      .student-row, .scores-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) {
+      .student-row, .attendance-row, .scores-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 500px) {
-      .student-row, .scores-grid { grid-template-columns: 1fr; }
+    @media (max-width: 550px) {
+      .student-row, .attendance-row, .scores-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <h1>Final Semester One Scores</h1>
-  <p class="subtitle">Performance (10%) · Coursework (10%) · Homework (10%) · Quizzes / Tests (20%) · Project (10%) · Final Exam (40%)</p>
+  <p class="subtitle">Attendance (78 days TOTAL) · Performance (10%) · Coursework (10%) · Homework (10%) · Quizzes / Tests (20%) · Project (10%) · Final Exam (40%)</p>
 
   <div class="card">
     <form id="studentForm">
       <div class="student-row">
         <div>
-          <label for="studentName">Student Name</label>
-          <input type="text" id="studentName" placeholder="e.g., Alex Rivera" required />
+          <label for="studentNo">No</label>
+          <input type="number" id="studentNo" min="1" step="1" placeholder="1" required />
+        </div>
+        <div>
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g., Alex Rivera" required />
+        </div>
+        <div>
+          <label for="nickname">Nickname</label>
+          <input type="text" id="nickname" placeholder="e.g., Alex" />
         </div>
         <div>
           <label for="yearLevel">Year Level</label>
           <select id="yearLevel">
             <option value="Year 9">Year 9</option>
             <option value="Year 10">Year 10</option>
-            <option value="Year 11">Year 11</option>
+            <option value="Year 11" selected>Year 11</option>
             <option value="Year 12">Year 12</option>
           </select>
+        </div>
+      </div>
+
+      <div class="attendance-row">
+        <div>
+          <label for="daysLate">Days Late (of 78)</label>
+          <input type="number" id="daysLate" min="0" max="78" step="1" value="0" required />
+        </div>
+        <div>
+          <label for="daysExcused">Days Excused (of 78)</label>
+          <input type="number" id="daysExcused" min="0" max="78" step="1" value="0" required />
+        </div>
+        <div>
+          <label for="daysAbsent">Days Absent (of 78)</label>
+          <input type="number" id="daysAbsent" min="0" max="78" step="1" value="0" required />
         </div>
       </div>
 
@@ -173,8 +202,13 @@
       <table>
         <thead>
           <tr>
-            <th>Student Name</th>
+            <th>No</th>
+            <th>Full Name</th>
+            <th>Nickname</th>
             <th>Year</th>
+            <th>Late</th>
+            <th>Excused</th>
+            <th>Absent</th>
             <th>Perf. (10%)</th>
             <th>Coursework (10%)</th>
             <th>Homework (10%)</th>
@@ -194,7 +228,7 @@
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx72ongsvDswCnUFfKpdxzHGv6hXrcGAc6jgSKjTELmRwK4bsyJxHshooux9M-tXMWYmw/exec";
-    const STORAGE_KEY = "semester_one_grades_cache_v1";
+    const STORAGE_KEY = "semester_one_grades_cache_v2";
 
     let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     let isBusy = false;
@@ -242,171 +276,4 @@
 
     function renderTable() {
       const selectedYear = filterYear.value;
-      const filtered = selectedYear === "ALL"
-        ? students
-        : students.filter(s => s.year === selectedYear);
-
-      tbody.innerHTML = filtered.length === 0
-        ? `<tr><td colspan="12" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
-        : filtered.map((s) => {
-            const finalGrade = calcFinal(s);
-            const letter = s.letter || getLetterGrade(finalGrade);
-            const passed = finalGrade >= 60;
-            return `
-              <tr>
-                <td><strong>${s.name}</strong></td>
-                <td>${s.year}</td>
-                <td>${s.performance}%</td>
-                <td>${s.coursework}%</td>
-                <td>${s.homework}%</td>
-                <td>${s.quizzes}%</td>
-                <td>${s.project}%</td>
-                <td>${s.finalExam}%</td>
-                <td><strong>${finalGrade}%</strong></td>
-                <td><strong>${letter}</strong></td>
-                <td><span class="badge ${passed ? "pass" : "fail"}">${passed ? "Passed" : "Needs Support"}</span></td>
-                <td><button type="button" class="btn-delete" ${isBusy ? "disabled" : ""} onclick="deleteStudent('${s.id}')">Delete</button></td>
-              </tr>
-            `;
-          }).join("");
-    }
-
-    async function loadFromSheet() {
-      setBusy(true, "Syncing with Google Sheets...");
-      try {
-        const res = await fetch(WEB_APP_URL);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Failed to load sheet data.");
-        students = Array.isArray(data.students) ? data.students : [];
-        cacheAndRender();
-        setBusy(false, `Synced with Google Sheets (${students.length} record${students.length === 1 ? "" : "s"}).`);
-      } catch (err) {
-        renderTable();
-        setBusy(false, `Could not load from Google Sheets (${err.message}). Showing local cache.`);
-      }
-    }
-
-    async function sendToSheet(payload) {
-      const res = await fetch(WEB_APP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Sheet update failed.");
-      return data;
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (isBusy) return;
-
-      const performance = Number(document.getElementById("performance").value);
-      const coursework = Number(document.getElementById("coursework").value);
-      const homework = Number(document.getElementById("homework").value);
-      const quizzes = Number(document.getElementById("quizzes").value);
-      const project = Number(document.getElementById("project").value);
-      const finalExam = Number(document.getElementById("finalExam").value);
-
-      const newStudent = {
-        id: Date.now(),
-        name: document.getElementById("studentName").value.trim(),
-        year: document.getElementById("yearLevel").value,
-        performance,
-        coursework,
-        homework,
-        quizzes,
-        project,
-        finalExam
-      };
-      newStudent.finalGrade = calcFinal(newStudent);
-      newStudent.letter = getLetterGrade(newStudent.finalGrade);
-
-      setBusy(true, `Saving ${newStudent.name} to Google Sheets...`);
-      try {
-        await sendToSheet({ action: "add", student: newStudent });
-        students.push(newStudent);
-        cacheAndRender();
-        form.reset();
-        setBusy(false, `Saved ${newStudent.name} to Google Sheets.`);
-      } catch (err) {
-        setBusy(false, `Save failed: ${err.message}`);
-      }
-    });
-
-    async function deleteStudent(id) {
-      if (isBusy) return;
-      const student = students.find(s => String(s.id) === String(id));
-      if (!student) return;
-      if (!confirm(`Delete ${student.name} (${student.year})?`)) return;
-
-      setBusy(true, `Deleting ${student.name} from Google Sheets...`);
-      try {
-        await sendToSheet({ action: "delete", id: student.id });
-        students = students.filter(s => String(s.id) !== String(id));
-        cacheAndRender();
-        setBusy(false, `Deleted ${student.name} from Google Sheets.`);
-      } catch (err) {
-        setBusy(false, `Delete failed: ${err.message}`);
-      }
-    }
-
-    async function clearAllStudents() {
-      if (isBusy || students.length === 0) return;
-      if (!confirm("Delete all student records from the table and Google Sheet? This cannot be undone.")) return;
-
-      setBusy(true, "Clearing all records in Google Sheets...");
-      try {
-        await sendToSheet({ action: "clear" });
-        students = [];
-        cacheAndRender();
-        setBusy(false, "All student records cleared.");
-      } catch (err) {
-        setBusy(false, `Clear failed: ${err.message}`);
-      }
-    }
-
-    function exportCSV() {
-      const rows = [[
-        "Student Name",
-        "Year Level",
-        "Performance (10%)",
-        "Coursework (10%)",
-        "Homework (10%)",
-        "Quizzes / Tests (20%)",
-        "Project (10%)",
-        "Final Exam (40%)",
-        "Final Grade",
-        "Letter Grade",
-        "Status"
-      ]];
-      students.forEach(s => {
-        const finalGrade = calcFinal(s);
-        const letter = s.letter || getLetterGrade(finalGrade);
-        rows.push([
-          `"${s.name}"`,
-          s.year,
-          s.performance,
-          s.coursework,
-          s.homework,
-          s.quizzes,
-          s.project,
-          s.finalExam,
-          finalGrade,
-          letter,
-          finalGrade >= 60 ? "Passed" : "Needs Support"
-        ]);
-      });
-      const csv = rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "final-semester-one-scores.csv";
-      a.click();
-    }
-
-    filterYear.addEventListener("change", renderTable);
-    loadFromSheet();
-  </script>
-</body>
-</html>
+      const filtered =
