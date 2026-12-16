@@ -276,4 +276,204 @@
 
     function renderTable() {
       const selectedYear = filterYear.value;
-      const filtered =
+      const filtered = selectedYear === "ALL"
+        ? students
+        : students.filter(s => s.year === selectedYear);
+
+      tbody.innerHTML = filtered.length === 0
+        ? `<tr><td colspan="17" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
+        : filtered.map((s) => {
+            const finalGrade = calcFinal(s);
+            const letter = s.letter || getLetterGrade(finalGrade);
+            const passed = finalGrade >= 60;
+            return `
+              <tr>
+                <td>${s.no ?? ""}</td>
+                <td><strong>${s.fullName || s.name || ""}</strong></td>
+                <td>${s.nickname || ""}</td>
+                <td>${s.year}</td>
+                <td>${s.daysLate ?? 0}</td>
+                <td>${s.daysExcused ?? 0}</td>
+                <td>${s.daysAbsent ?? 0}</td>
+                <td>${s.performance}%</td>
+                <td>${s.coursework}%</td>
+                <td>${s.homework}%</td>
+                <td>${s.quizzes}%</td>
+                <td>${s.project}%</td>
+                <td>${s.finalExam}%</td>
+                <td><strong>${finalGrade}%</strong></td>
+                <td><strong>${letter}</strong></td>
+                <td><span class="badge ${passed ? "pass" : "fail"}">${passed ? "Passed" : "Needs Support"}</span></td>
+                <td><button type="button" class="btn-delete" ${isBusy ? "disabled" : ""} onclick="deleteStudent('${s.id}')">Delete</button></td>
+              </tr>
+            `;
+          }).join("");
+    }
+
+    async function loadFromSheet() {
+      setBusy(true, "Syncing with Google Sheets...");
+      try {
+        const res = await fetch(WEB_APP_URL);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Failed to load sheet data.");
+        students = Array.isArray(data.students) ? data.students : [];
+        cacheAndRender();
+        setBusy(false, `Synced with Google Sheets (${students.length} record${students.length === 1 ? "" : "s"}).`);
+      } catch (err) {
+        renderTable();
+        setBusy(false, `Could not load from Google Sheets (${err.message}). Showing local cache.`);
+      }
+    }
+
+    async function sendToSheet(payload) {
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Sheet update failed.");
+      return data;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isBusy) return;
+
+      const no = Number(document.getElementById("studentNo").value);
+      const fullName = document.getElementById("fullName").value.trim();
+      const nickname = document.getElementById("nickname").value.trim();
+      const year = document.getElementById("yearLevel").value;
+      const daysLate = Number(document.getElementById("daysLate").value) || 0;
+      const daysExcused = Number(document.getElementById("daysExcused").value) || 0;
+      const daysAbsent = Number(document.getElementById("daysAbsent").value) || 0;
+      const performance = Number(document.getElementById("performance").value);
+      const coursework = Number(document.getElementById("coursework").value);
+      const homework = Number(document.getElementById("homework").value);
+      const quizzes = Number(document.getElementById("quizzes").value);
+      const project = Number(document.getElementById("project").value);
+      const finalExam = Number(document.getElementById("finalExam").value);
+
+      const newStudent = {
+        id: Date.now(),
+        no,
+        fullName,
+        nickname,
+        year,
+        daysLate,
+        daysExcused,
+        daysAbsent,
+        performance,
+        coursework,
+        homework,
+        quizzes,
+        project,
+        finalExam
+      };
+      newStudent.finalGrade = calcFinal(newStudent);
+      newStudent.letter = getLetterGrade(newStudent.finalGrade);
+
+      setBusy(true, `Saving ${newStudent.fullName} to Google Sheets...`);
+      try {
+        await sendToSheet({ action: "add", student: newStudent });
+        students.push(newStudent);
+        cacheAndRender();
+        form.reset();
+        document.getElementById("yearLevel").value = year;
+        document.getElementById("daysLate").value = 0;
+        document.getElementById("daysExcused").value = 0;
+        document.getElementById("daysAbsent").value = 0;
+        setBusy(false, `Saved ${newStudent.fullName} to Google Sheets.`);
+      } catch (err) {
+        setBusy(false, `Save failed: ${err.message}`);
+      }
+    });
+
+    async function deleteStudent(id) {
+      if (isBusy) return;
+      const student = students.find(s => String(s.id) === String(id));
+      if (!student) return;
+      const displayName = student.fullName || student.name || "record";
+      if (!confirm(`Delete ${displayName} (${student.year})?`)) return;
+
+      setBusy(true, `Deleting ${displayName} from Google Sheets...`);
+      try {
+        await sendToSheet({ action: "delete", id: student.id });
+        students = students.filter(s => String(s.id) !== String(id));
+        cacheAndRender();
+        setBusy(false, `Deleted ${displayName} from Google Sheets.`);
+      } catch (err) {
+        setBusy(false, `Delete failed: ${err.message}`);
+      }
+    }
+
+    async function clearAllStudents() {
+      if (isBusy || students.length === 0) return;
+      if (!confirm("Delete all student records from the table and Google Sheet? This cannot be undone.")) return;
+
+      setBusy(true, "Clearing all records in Google Sheets...");
+      try {
+        await sendToSheet({ action: "clear" });
+        students = [];
+        cacheAndRender();
+        setBusy(false, "All student records cleared.");
+      } catch (err) {
+        setBusy(false, `Clear failed: ${err.message}`);
+      }
+    }
+
+    function exportCSV() {
+      const rows = [[
+        "No",
+        "Full Name",
+        "Nickname",
+        "Year Level",
+        "Days Late (78)",
+        "Days Excused (78)",
+        "Days Absent (78)",
+        "Performance (10%)",
+        "Coursework (10%)",
+        "Homework (10%)",
+        "Quizzes / Tests (20%)",
+        "Project (10%)",
+        "Final Exam (40%)",
+        "Final Grade",
+        "Letter Grade",
+        "Status"
+      ]];
+      students.forEach(s => {
+        const finalGrade = calcFinal(s);
+        const letter = s.letter || getLetterGrade(finalGrade);
+        const displayName = s.fullName || s.name || "";
+        rows.push([
+          s.no ?? "",
+          `"${displayName}"`,
+          `"${s.nickname || ""}"`,
+          s.year,
+          s.daysLate ?? 0,
+          s.daysExcused ?? 0,
+          s.daysAbsent ?? 0,
+          s.performance,
+          s.coursework,
+          s.homework,
+          s.quizzes,
+          s.project,
+          s.finalExam,
+          finalGrade,
+          letter,
+          finalGrade >= 60 ? "Passed" : "Needs Support"
+        ]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "year-11-final-semester-one-scores.csv";
+      a.click();
+    }
+
+    filterYear.addEventListener("change", renderTable);
+    loadFromSheet();
+  </script>
+</body>
+</html>
