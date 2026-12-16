@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Grading System</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h1 { margin-bottom: 0.25rem; }
+    p.subtitle { color: #64748b; margin-top: 0; }
+    .card {
+      background: #ffffff;
+      padding: 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+    label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.3rem; }
+    input, select {
+      width: 100%;
+      padding: 0.55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 0.6rem 1.1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2563eb; color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-export { background: #0f766e; color: white; font-size: 0.85rem; }
+    .btn-delete { background: #fee2e2; color: #b91c1c; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-size: 0.85rem; text-transform: uppercase; color: #475569; }
+    .badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .pass { background: #dcfce7; color: #166534; }
+    .fail { background: #fee2e2; color: #991b1b; }
+    @media (max-width: 650px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Grading System</h1>
+  <p class="subtitle">Add students, select their year level, and record scores.</p>
+
+  <div class="card">
+    <form id="studentForm" class="form-grid">
+      <div>
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="e.g., Alex Rivera" required />
+      </div>
+      <div>
+        <label for="yearLevel">Year Level</label>
+        <select id="yearLevel">
+          <option value="Year 1">Year 1</option>
+          <option value="Year 2">Year 2</option>
+          <option value="Year 3">Year 3</option>
+          <option value="Year 4">Year 4</option>
+          <option value="Year 5">Year 5</option>
+        </select>
+      </div>
+      <div>
+        <label for="score">Score (0–100)</label>
+        <input type="number" id="score" min="0" max="100" placeholder="85" required />
+      </div>
+      <button type="submit" class="btn-primary">+ Add</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div>
+        <label for="filterYear" style="display:inline; margin-right:0.5rem;">Filter by Year:</label>
+        <select id="filterYear" style="width:auto; display:inline-block;">
+          <option value="ALL">All Year Levels</option>
+          <option value="Year 1">Year 1</option>
+          <option value="Year 2">Year 2</option>
+          <option value="Year 3">Year 3</option>
+          <option value="Year 4">Year 4</option>
+          <option value="Year 5">Year 5</option>
+        </select>
+      </div>
+      <button type="button" class="btn-export" onclick="exportCSV()">Download CSV</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Year Level</th>
+          <th>Score</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="gradeTableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "student_grades_v1";
+    let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    const form = document.getElementById("studentForm");
+    const tbody = document.getElementById("gradeTableBody");
+    const filterYear = document.getElementById("filterYear");
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      renderTable();
+    }
+
+    function renderTable() {
+      const selectedYear = filterYear.value;
+      const filtered = selectedYear === "ALL"
+        ? students
+        : students.filter(s => s.year === selectedYear);
+
+      tbody.innerHTML = filtered.length === 0
+        ? `<tr><td colspan="5" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
+        : filtered.map((s) => {
+            const passed = s.score >= 60;
+            return `
+              <tr>
+                <td><strong>${s.name}</strong></td>
+                <td>${s.year}</td>
+                <td>${s.score}%</td>
+                <td><span class="badge ${passed ? "pass" : "fail"}">${passed ? "Passed" : "Needs Support"}</span></td>
+                <td><button class="btn-delete" onclick="deleteStudent(${s.id})">Delete</button></td>
+              </tr>
+            `;
+          }).join("");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      students.push({
+        id: Date.now(),
+        name: document.getElementById("studentName").value.trim(),
+        year: document.getElementById("yearLevel").value,
+        score: Number(document.getElementById("score").value)
+      });
+      form.reset();
+      saveAndRender();
+    });
+
+    function deleteStudent(id) {
+      students = students.filter(s => s.id !== id);
+      saveAndRender();
+    }
+
+    function exportCSV() {
+      const rows = [["Student Name", "Year Level", "Score", "Status"]];
+      students.forEach(s => {
+        rows.push([`"${s.name}"`, s.year, s.score, s.score >= 60 ? "Passed" : "Needs Support"]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "student-grades.csv";
+      a.click();
+    }
+
+    filterYear.addEventListener("change", renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
