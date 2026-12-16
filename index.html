@@ -50,13 +50,14 @@
       font-weight: 600;
       cursor: pointer;
     }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: #2563eb; color: white; height: 39px; }
-    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
     .btn-export { background: #0f766e; color: white; font-size: 0.85rem; }
     .btn-clear { background: #e2e8f0; color: #334155; font-size: 0.85rem; }
-    .btn-clear:hover { background: #cbd5e1; }
+    .btn-clear:hover:not(:disabled) { background: #cbd5e1; }
     .btn-delete { background: #fee2e2; color: #b91c1c; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
-    .btn-delete:hover { background: #fecaca; }
+    .btn-delete:hover:not(:disabled) { background: #fecaca; }
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -68,6 +69,12 @@
     .toolbar-actions {
       display: flex;
       gap: 0.5rem;
+    }
+    .status-bar {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 0.75rem;
+      min-height: 1.2rem;
     }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 980px; }
@@ -137,7 +144,7 @@
           <label for="finalExam">Final Exam (40%)</label>
           <input type="number" id="finalExam" min="0" max="100" step="0.1" placeholder="0–100" required />
         </div>
-        <button type="submit" class="btn-primary">+ Add</button>
+        <button type="submit" id="addBtn" class="btn-primary">+ Add</button>
       </div>
     </form>
   </div>
@@ -155,10 +162,12 @@
         </select>
       </div>
       <div class="toolbar-actions">
-        <button type="button" class="btn-clear" onclick="clearAllStudents()">Clear All</button>
+        <button type="button" id="clearBtn" class="btn-clear" onclick="clearAllStudents()">Clear All</button>
         <button type="button" class="btn-export" onclick="exportCSV()">Download CSV</button>
       </div>
     </div>
+
+    <div id="statusBar" class="status-bar">Loading records from Google Sheets...</div>
 
     <div class="table-wrap">
       <table>
@@ -184,21 +193,37 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "semester_one_grades_v2";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx72ongsvDswCnUFfKpdxzHGv6hXrcGAc6jgSKjTELmRwK4bsyJxHshooux9M-tXMWYmw/exec";
+    const STORAGE_KEY = "semester_one_grades_cache_v1";
+
     let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let isBusy = false;
 
     const form = document.getElementById("studentForm");
     const tbody = document.getElementById("gradeTableBody");
     const filterYear = document.getElementById("filterYear");
+    const statusBar = document.getElementById("statusBar");
+    const addBtn = document.getElementById("addBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function setBusy(busy, message) {
+      isBusy = busy;
+      addBtn.disabled = busy;
+      clearBtn.disabled = busy;
+      document.querySelectorAll(".btn-delete").forEach(btn => {
+        btn.disabled = busy;
+      });
+      if (message) statusBar.textContent = message;
+    }
 
     function calcFinal(s) {
       const weighted =
-        (s.performance * 0.10) +
-        (s.coursework * 0.10) +
-        (s.homework * 0.10) +
-        (s.quizzes * 0.20) +
-        (s.project * 0.10) +
-        (s.finalExam * 0.40);
+        (Number(s.performance) * 0.10) +
+        (Number(s.coursework) * 0.10) +
+        (Number(s.homework) * 0.10) +
+        (Number(s.quizzes) * 0.20) +
+        (Number(s.project) * 0.10) +
+        (Number(s.finalExam) * 0.40);
       return Math.round(weighted * 10) / 10;
     }
 
@@ -210,7 +235,7 @@
       return "F";
     }
 
-    function saveAndRender() {
+    function cacheAndRender() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
       renderTable();
     }
@@ -225,7 +250,7 @@
         ? `<tr><td colspan="12" style="text-align:center; color:#64748b;">No student records yet.</td></tr>`
         : filtered.map((s) => {
             const finalGrade = calcFinal(s);
-            const letter = getLetterGrade(finalGrade);
+            const letter = s.letter || getLetterGrade(finalGrade);
             const passed = finalGrade >= 60;
             return `
               <tr>
@@ -240,43 +265,104 @@
                 <td><strong>${finalGrade}%</strong></td>
                 <td><strong>${letter}</strong></td>
                 <td><span class="badge ${passed ? "pass" : "fail"}">${passed ? "Passed" : "Needs Support"}</span></td>
-                <td><button type="button" class="btn-delete" onclick="deleteStudent(${s.id})">Delete</button></td>
+                <td><button type="button" class="btn-delete" ${isBusy ? "disabled" : ""} onclick="deleteStudent('${s.id}')">Delete</button></td>
               </tr>
             `;
           }).join("");
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      students.push({
-        id: Date.now(),
-        name: document.getElementById("studentName").value.trim(),
-        year: document.getElementById("yearLevel").value,
-        performance: Number(document.getElementById("performance").value),
-        coursework: Number(document.getElementById("coursework").value),
-        homework: Number(document.getElementById("homework").value),
-        quizzes: Number(document.getElementById("quizzes").value),
-        project: Number(document.getElementById("project").value),
-        finalExam: Number(document.getElementById("finalExam").value)
-      });
-      form.reset();
-      saveAndRender();
-    });
-
-    function deleteStudent(id) {
-      const student = students.find(s => s.id === id);
-      if (!student) return;
-      if (confirm(`Delete ${student.name} (${student.year})?`)) {
-        students = students.filter(s => s.id !== id);
-        saveAndRender();
+    async function loadFromSheet() {
+      setBusy(true, "Syncing with Google Sheets...");
+      try {
+        const res = await fetch(WEB_APP_URL);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Failed to load sheet data.");
+        students = Array.isArray(data.students) ? data.students : [];
+        cacheAndRender();
+        setBusy(false, `Synced with Google Sheets (${students.length} record${students.length === 1 ? "" : "s"}).`);
+      } catch (err) {
+        renderTable();
+        setBusy(false, `Could not load from Google Sheets (${err.message}). Showing local cache.`);
       }
     }
 
-    function clearAllStudents() {
-      if (students.length === 0) return;
-      if (confirm("Delete all student records? This cannot be undone.")) {
+    async function sendToSheet(payload) {
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Sheet update failed.");
+      return data;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isBusy) return;
+
+      const performance = Number(document.getElementById("performance").value);
+      const coursework = Number(document.getElementById("coursework").value);
+      const homework = Number(document.getElementById("homework").value);
+      const quizzes = Number(document.getElementById("quizzes").value);
+      const project = Number(document.getElementById("project").value);
+      const finalExam = Number(document.getElementById("finalExam").value);
+
+      const newStudent = {
+        id: Date.now(),
+        name: document.getElementById("studentName").value.trim(),
+        year: document.getElementById("yearLevel").value,
+        performance,
+        coursework,
+        homework,
+        quizzes,
+        project,
+        finalExam
+      };
+      newStudent.finalGrade = calcFinal(newStudent);
+      newStudent.letter = getLetterGrade(newStudent.finalGrade);
+
+      setBusy(true, `Saving ${newStudent.name} to Google Sheets...`);
+      try {
+        await sendToSheet({ action: "add", student: newStudent });
+        students.push(newStudent);
+        cacheAndRender();
+        form.reset();
+        setBusy(false, `Saved ${newStudent.name} to Google Sheets.`);
+      } catch (err) {
+        setBusy(false, `Save failed: ${err.message}`);
+      }
+    });
+
+    async function deleteStudent(id) {
+      if (isBusy) return;
+      const student = students.find(s => String(s.id) === String(id));
+      if (!student) return;
+      if (!confirm(`Delete ${student.name} (${student.year})?`)) return;
+
+      setBusy(true, `Deleting ${student.name} from Google Sheets...`);
+      try {
+        await sendToSheet({ action: "delete", id: student.id });
+        students = students.filter(s => String(s.id) !== String(id));
+        cacheAndRender();
+        setBusy(false, `Deleted ${student.name} from Google Sheets.`);
+      } catch (err) {
+        setBusy(false, `Delete failed: ${err.message}`);
+      }
+    }
+
+    async function clearAllStudents() {
+      if (isBusy || students.length === 0) return;
+      if (!confirm("Delete all student records from the table and Google Sheet? This cannot be undone.")) return;
+
+      setBusy(true, "Clearing all records in Google Sheets...");
+      try {
+        await sendToSheet({ action: "clear" });
         students = [];
-        saveAndRender();
+        cacheAndRender();
+        setBusy(false, "All student records cleared.");
+      } catch (err) {
+        setBusy(false, `Clear failed: ${err.message}`);
       }
     }
 
@@ -296,7 +382,7 @@
       ]];
       students.forEach(s => {
         const finalGrade = calcFinal(s);
-        const letter = getLetterGrade(finalGrade);
+        const letter = s.letter || getLetterGrade(finalGrade);
         rows.push([
           `"${s.name}"`,
           s.year,
@@ -320,7 +406,7 @@
     }
 
     filterYear.addEventListener("change", renderTable);
-    renderTable();
+    loadFromSheet();
   </script>
 </body>
 </html>
