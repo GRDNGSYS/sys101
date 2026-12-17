@@ -460,4 +460,145 @@
             </select>
           </div>
           <button type="submit" id="addBtn" class="btn-primary">+ Add</button>
-          <button type="button" id="quickAddTask
+          <button type="button" id="quickAddTaskBtn" class="btn-indigo" onclick="openAddTaskModal()">+ Add Task</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <label for="filterYear" style="display:inline; margin:0;">Year Level:</label>
+          <select id="filterYear" style="width:auto;" onchange="renderAll()">
+            <option value="ALL">All Year Levels</option>
+            <option value="Year 9">Year 9</option>
+            <option value="Year 10">Year 10</option>
+            <option value="Year 11" selected>Year 11</option>
+            <option value="Year 12">Year 12</option>
+          </select>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" id="attendanceBtn" class="btn-att" onclick="openAttendanceModal()">Attendance</button>
+          <button type="button" id="clearBtn" class="btn-secondary" onclick="clearAllStudents()">Clear All</button>
+          <button type="button" class="btn-export" onclick="exportCSV()">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="pills-row" id="categoryPills"></div>
+
+      <div class="status-bar">
+        <span id="statusBar">Ready.</span>
+        <span id="matrixHint">Select a category tab and click + to add daily or weekly tasks.</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Column Modal -->
+  <div id="addTaskModal" class="modal-backdrop" onclick="if(event.target===this)closeAddTaskModal()">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Add Task Column</h2>
+        <button type="button" class="btn-secondary" onclick="closeAddTaskModal()">Close</button>
+      </div>
+      <form id="addTaskColForm">
+        <div class="form-grid-2">
+          <div>
+            <label for="taskColCategory">Category</label>
+            <select id="taskColCategory">
+              <option value="performance">Perf. (10%)</option>
+              <option value="coursework">Coursework (10%)</option>
+              <option value="homework" selected>Homework (10%)</option>
+              <option value="quizzes">Quizzes (20%)</option>
+              <option value="project">Project (10%)</option>
+              <option value="finalExam">Final Exam (40%)</option>
+            </select>
+          </div>
+          <div>
+            <label for="taskColMax">Out Of (Max Score)</label>
+            <input type="number" id="taskColMax" min="1" step="0.5" value="10" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="taskColTitle">Task Name</label>
+            <input type="text" id="taskColTitle" placeholder="e.g., Homework #1" required />
+          </div>
+          <div>
+            <label for="taskColDate">Date</label>
+            <input type="date" id="taskColDate" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeAddTaskModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Add Column</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Attendance Modal -->
+  <div id="attendanceModal" class="modal-backdrop" onclick="if(event.target===this)closeAttendanceModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Daily Attendance Check (Per Year Level)</h2>
+        <button type="button" class="btn-secondary" onclick="closeAttendanceModal()">Close</button>
+      </div>
+      <div class="rollcall-top">
+        <div>
+          <label for="attYearSelect">Year Level</label>
+          <select id="attYearSelect" onchange="renderRollCall()">
+            <option value="Year 9">Year 9</option>
+            <option value="Year 10">Year 10</option>
+            <option value="Year 11" selected>Year 11</option>
+            <option value="Year 12">Year 12</option>
+            <option value="ALL">All Year Levels</option>
+          </select>
+        </div>
+        <div>
+          <label for="attDate">Date</label>
+          <input type="date" id="attDate" onchange="renderRollCall()" />
+        </div>
+        <button type="button" class="btn-secondary" onclick="markAllRollCallPresent()">Mark All Present</button>
+      </div>
+      <div id="attSummary" class="att-summary"></div>
+      <form id="attendanceForm">
+        <div class="table-wrap">
+          <table class="rollcall-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Full Name</th>
+                <th>Nickname</th>
+                <th>Status</th>
+                <th>Note (Optional)</th>
+                <th>Totals (L / E / A)</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody"></tbody>
+          </table>
+        </div>
+        <div class="rollcall-footer">
+          <span style="color:#713f12; font-size:0.85rem;">Updates Late, Excused, and Absent (out of 78 days).</span>
+          <button type="submit" id="saveRollCallBtn" class="btn-primary">Save Class Attendance</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx72ongsvDswCnUFfKpdxzHGv6hXrcGAc6jgSKjTELmRwK4bsyJxHshooux9M-tXMWYmw/exec";
+    const STORAGE_KEY = "semester_one_grades_cache_v2";
+    const TASKS_STORAGE_KEY = "semester_one_tasks_cache_v1";
+    const ATT_STORAGE_KEY = "semester_one_attendance_cache_v1";
+    const COLS_STORAGE_KEY = "semester_one_task_cols_v1";
+
+    const SCORE_CATEGORIES = [
+      { key: "
