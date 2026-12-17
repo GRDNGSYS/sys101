@@ -10,7 +10,6 @@
       --surface: #ffffff;
       --border: #fde68a;
       --text: #1e293b;
-      --muted: #64748b;
       --sun-50: #fefce8;
       --sun-100: #fef9c3;
       --sun-200: #fef08a;
@@ -103,11 +102,6 @@
       background: #fffef7;
     }
 
-    input:focus, select:focus {
-      outline: 2px solid var(--sun-400);
-      border-color: var(--sun-500);
-    }
-
     button {
       padding: 0.55rem 0.95rem;
       border: none;
@@ -129,8 +123,6 @@
       border: 1px solid var(--sun-500);
     }
 
-    .btn-primary:hover:not(:disabled) { background: var(--sun-500); }
-
     .btn-indigo {
       background: #fef08a;
       color: var(--sun-dark);
@@ -138,22 +130,16 @@
       border: 1px solid var(--sun-400);
     }
 
-    .btn-indigo:hover:not(:disabled) { background: var(--sun-400); }
-
     .btn-att {
       background: #fde047;
       color: var(--sun-dark);
       border: 1px solid var(--sun-500);
     }
 
-    .btn-att:hover:not(:disabled) { background: var(--sun-400); }
-
     .btn-export {
       background: var(--sun-600);
       color: #ffffff;
     }
-
-    .btn-export:hover:not(:disabled) { background: var(--sun-700); }
 
     .btn-secondary {
       background: var(--sun-100);
@@ -161,16 +147,12 @@
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover:not(:disabled) { background: var(--sun-200); }
-
     .btn-danger-sm {
       background: #fee2e2;
       color: #b91c1c;
       padding: 0.3rem 0.55rem;
       font-size: 0.78rem;
     }
-
-    .btn-danger-sm:hover:not(:disabled) { background: #fecaca; }
 
     .toolbar {
       display: flex;
@@ -188,7 +170,6 @@
       flex-wrap: wrap;
     }
 
-    /* Category Pills */
     .pills-row {
       display: flex;
       align-items: center;
@@ -207,13 +188,10 @@
       font-weight: 600;
     }
 
-    .cat-pill:hover:not(:disabled) { background: var(--sun-100); }
-
     .cat-pill.active {
       background: var(--sun-400);
       color: var(--sun-dark);
       border-color: var(--sun-600);
-      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.2);
     }
 
     .plus-pill {
@@ -228,11 +206,6 @@
       line-height: 1;
     }
 
-    .plus-pill:hover:not(:disabled) {
-      background: var(--sun-100);
-      border-style: solid;
-    }
-
     .status-bar {
       font-size: 0.84rem;
       color: #713f12;
@@ -243,7 +216,6 @@
       flex-wrap: wrap;
     }
 
-    /* Matrix Table */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -304,8 +276,6 @@
       font-size: 0.72rem;
     }
 
-    .th-del:hover { color: #dc2626; }
-
     table.matrix td {
       padding: 0.55rem 0.45rem;
       border-bottom: 1px solid #fef9c3;
@@ -314,8 +284,6 @@
       font-size: 0.88rem;
       background: #ffffff;
     }
-
-    table.matrix tr:hover td { background: #fffef5; }
 
     table.matrix td.sticky-left {
       position: sticky;
@@ -326,8 +294,6 @@
       background: #ffffff;
       border-right: 1px solid var(--border);
     }
-
-    table.matrix tr:hover td.sticky-left { background: #fffef5; }
 
     table.matrix td.sum-col {
       background: #fefce8;
@@ -354,7 +320,6 @@
     .pass { background: #dcfce7; color: #166534; }
     .fail { background: #fee2e2; color: #991b1b; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -377,7 +342,6 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 1.4rem;
-      box-shadow: 0 14px 34px rgba(66, 32, 6, 0.2);
     }
 
     .modal-sm { max-width: 480px; }
@@ -455,15 +419,6 @@
       gap: 0.5rem;
       margin-top: 1rem;
     }
-
-    @media (max-width: 960px) {
-      .add-student-grid { grid-template-columns: 1fr 1fr; }
-      .rollcall-top { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 560px) {
-      .add-student-grid, .rollcall-top, .form-grid-2 { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
@@ -482,11 +437,6 @@
             <ellipse cx="17.1" cy="46.9" rx="6" ry="9" transform="rotate(45 17.1 46.9)" />
           </g>
           <circle cx="32" cy="32" r="11" fill="#78350f" stroke="#451a03" stroke-width="1.8" />
-          <circle cx="29" cy="29" r="1.4" fill="#fde047" />
-          <circle cx="35" cy="29" r="1.4" fill="#fde047" />
-          <circle cx="32" cy="34" r="1.4" fill="#fde047" />
-          <circle cx="29" cy="36" r="1.2" fill="#fde047" />
-          <circle cx="35" cy="36" r="1.2" fill="#fde047" />
         </svg>
       </div>
       <div>
@@ -495,7 +445,6 @@
       </div>
     </div>
 
-    <!-- Clean Top Add-Student Bar -->
     <div class="card">
       <form id="studentForm">
         <div class="add-student-grid">
@@ -526,7 +475,6 @@
       </form>
     </div>
 
-    <!-- Matrix Card -->
     <div class="card">
       <div class="toolbar">
         <div class="toolbar-left">
@@ -550,7 +498,7 @@
       <div class="pills-row" id="categoryPills"></div>
 
       <div class="status-bar">
-        <span id="statusBar">Loading records from Google Sheets...</span>
+        <span id="statusBar">Ready.</span>
         <span id="matrixHint">Select a category tab and click + to add daily or weekly tasks.</span>
       </div>
 
@@ -606,14 +554,13 @@
     </div>
   </div>
 
-  <!-- Per-Year Daily Attendance Roll Call Modal -->
+  <!-- Attendance Modal -->
   <div id="attendanceModal" class="modal-backdrop" onclick="if(event.target===this)closeAttendanceModal()">
     <div class="modal">
       <div class="modal-header">
         <h2>Daily Attendance Check (Per Year Level)</h2>
         <button type="button" class="btn-secondary" onclick="closeAttendanceModal()">Close</button>
       </div>
-
       <div class="rollcall-top">
         <div>
           <label for="attYearSelect">Year Level</label>
@@ -631,9 +578,7 @@
         </div>
         <button type="button" class="btn-secondary" onclick="markAllRollCallPresent()">Mark All Present</button>
       </div>
-
       <div id="attSummary" class="att-summary"></div>
-
       <form id="attendanceForm">
         <div class="table-wrap">
           <table class="rollcall-table">
@@ -650,9 +595,8 @@
             <tbody id="attendanceTableBody"></tbody>
           </table>
         </div>
-
         <div class="rollcall-footer">
-          <span class="subtitle" style="margin:0;">Saving updates each student's Late, Excused, and Absent totals (out of 78 days) in Google Sheets.</span>
+          <span class="subtitle" style="margin:0;">Updates Late, Excused, and Absent (out of 78 days).</span>
           <button type="submit" id="saveRollCallBtn" class="btn-primary">Save Class Attendance</button>
         </div>
       </form>
@@ -676,10 +620,19 @@
       { key: "overview", label: "Overview", weight: 1.0, displayWeight: "" }
     ];
 
-    let students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    let tasks = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY)) || [];
-    let attendance = JSON.parse(localStorage.getItem(ATT_STORAGE_KEY)) || [];
-    let taskColumns = JSON.parse(localStorage.getItem(COLS_STORAGE_KEY)) || [];
+    function safeParse(key, fallback) {
+      try {
+        const val = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(val) ? val : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let students = safeParse(STORAGE_KEY, []);
+    let tasks = safeParse(TASKS_STORAGE_KEY, []);
+    let attendance = safeParse(ATT_STORAGE_KEY, []);
+    let taskColumns = safeParse(COLS_STORAGE_KEY, []);
     let activeCategory = "homework";
     let isBusy = false;
 
@@ -737,29 +690,31 @@
     }
 
     function saveAllCache() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
-      localStorage.setItem(ATT_STORAGE_KEY, JSON.stringify(attendance));
-      localStorage.setItem(COLS_STORAGE_KEY, JSON.stringify(taskColumns));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+        localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+        localStorage.setItem(ATT_STORAGE_KEY, JSON.stringify(attendance));
+        localStorage.setItem(COLS_STORAGE_KEY, JSON.stringify(taskColumns));
+      } catch {}
     }
 
     function getFilteredStudents() {
       const yr = filterYear.value;
-      const list = yr === "ALL" ? [...students] : students.filter(s => s.year === yr);
+      const list = yr === "ALL" ? [...students] : students.filter(s => String(s.year || "").trim() === yr);
       return list.sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
     }
 
     function getColumnsForCategory(catKey) {
       const yr = filterYear.value;
       return taskColumns.filter(col =>
-        col.category === catKey && (yr === "ALL" || !col.year || col.year === yr)
+        col.category === catKey && (yr === "ALL" || !col.year || col.year === "ALL" || col.year === yr)
       );
     }
 
     function getTaskRecord(studentId, col) {
       return tasks.find(t =>
         String(t.studentId) === String(studentId) &&
-        (String(t.colId) === String(col.colId) || (t.category === col.category && t.title === col.title))
+        (String(t.colId) === String(col.colId) || (t.category === col.category && String(t.title).trim() === String(col.title).trim()))
       );
     }
 
@@ -770,15 +725,10 @@
 
       if (cols.length === 0) {
         const fallback = Number(student[catKey] || 0);
-        return {
-          total: 0,
-          ps: fallback,
-          ws: Math.round(fallback * weight * 10) / 10
-        };
+        return { total: 0, ps: fallback, ws: Math.round(fallback * weight * 10) / 10 };
       }
 
       let earnedSum = 0;
-      let possibleSum = 0;
       let pctSum = 0;
       let countedCols = 0;
 
@@ -789,7 +739,6 @@
           const mx = Number(rec.maxScore || col.maxScore || 10);
           if (!Number.isNaN(sc) && mx > 0) {
             earnedSum += sc;
-            possibleSum += mx;
             pctSum += (sc / mx) * 100;
             countedCols += 1;
           }
@@ -798,13 +747,7 @@
 
       const ps = countedCols > 0 ? Math.round((pctSum / countedCols) * 10) / 10 : 0;
       const ws = Math.round(ps * weight * 10) / 10;
-
-      return {
-        total: Math.round(earnedSum * 10) / 10,
-        maxTotal: Math.round(possibleSum * 10) / 10,
-        ps,
-        ws
-      };
+      return { total: Math.round(earnedSum * 10) / 10, ps, ws };
     }
 
     function recalculateStudentFromMatrix(student) {
@@ -854,7 +797,7 @@
         `;
 
         matrixBodyEl.innerHTML = list.length === 0
-          ? `<tr><td colspan="${cats.length + 7}" style="padding:1.75rem; color:#64748b;">No students found for this year level.</td></tr>`
+          ? `<tr><td colspan="${cats.length + 7}" style="padding:1.75rem; color:#64748b;">No students in ${filterYear.value}. Try selecting "All Year Levels" or add a student above.</td></tr>`
           : list.map(s => {
               const nameText = s.nickname ? `${s.fullName} (${s.nickname})` : s.fullName;
               const finalGrade = calcFinal(s);
@@ -863,7 +806,7 @@
               return `
                 <tr>
                   <td class="sticky-left"><strong>${s.no ? `#${s.no} ` : ""}${nameText}</strong></td>
-                  <td>${s.year}</td>
+                  <td>${s.year || ""}</td>
                   <td>${s.daysLate ?? 0}L · ${s.daysExcused ?? 0}E · ${s.daysAbsent ?? 0}A</td>
                   ${cats.map(c => `<td>${Number(s[c.key] ?? 0)}%</td>`).join("")}
                   <td class="sum-col">${finalGrade}%</td>
@@ -886,7 +829,7 @@
             <th>
               ${col.title}
               <button type="button" class="th-del" title="Delete column" onclick="deleteTaskColumn('${col.colId}')">✕</button>
-              <span class="th-sub">Out of ${col.maxScore}${col.date ? ` · ${col.date}` : ""}</span>
+              <span class="th-sub">Out of ${col.maxScore}</span>
             </th>
           `).join("")}
           <th class="sum-col">Total</th>
@@ -896,29 +839,20 @@
       `;
 
       matrixBodyEl.innerHTML = list.length === 0
-        ? `<tr><td colspan="${cols.length + 4}" style="padding:1.75rem; color:#64748b;">No students found for this year level.</td></tr>`
+        ? `<tr><td colspan="${cols.length + 4}" style="padding:1.75rem; color:#64748b;">No students in ${filterYear.value}. Try selecting "All Year Levels" or add a student above.</td></tr>`
         : list.map(s => {
             const nameText = s.nickname ? `${s.fullName} (${s.nickname})` : s.fullName;
             const summary = computeCategorySummary(s, activeCategory);
-
             const cells = cols.map(col => {
               const rec = getTaskRecord(s.id, col);
               const val = rec ? rec.score : "";
               return `
                 <td>
-                  <input
-                    type="number"
-                    class="score-input"
-                    min="0"
-                    max="${col.maxScore}"
-                    step="0.5"
-                    value="${val}"
-                    onchange="handleScoreChange('${s.id}', '${col.colId}', this.value)"
-                  />
+                  <input type="number" class="score-input" min="0" max="${col.maxScore}" step="0.5" value="${val}"
+                    onchange="handleScoreChange('${s.id}', '${col.colId}', this.value)" />
                 </td>
               `;
             }).join("");
-
             return `
               <tr>
                 <td class="sticky-left"><strong>${s.no ? `#${s.no} ` : ""}${nameText}</strong></td>
@@ -947,7 +881,7 @@
 
       const existingIdx = tasks.findIndex(t =>
         String(t.studentId) === String(studentId) &&
-        (String(t.colId) === String(colId) || (t.category === col.category && t.title === col.title))
+        (String(t.colId) === String(colId) || (t.category === col.category && String(t.title).trim() === String(col.title).trim()))
       );
 
       let taskRecord;
@@ -981,13 +915,11 @@
 
       try {
         setBusy(true, `Saving score for ${student.fullName}...`);
-        if (taskRecord) {
-          await sendToSheet({ action: "addTask", task: taskRecord });
-        }
+        if (taskRecord) await sendToSheet({ action: "addTask", task: taskRecord });
         await sendToSheet({ action: "updateStudent", student });
         setBusy(false, `Saved ${student.fullName}'s score to Google Sheets.`);
       } catch (err) {
-        setBusy(false, `Saved locally (Sync error: ${err.message})`);
+        setBusy(false, `Saved locally (${err.message})`);
       }
     }
 
@@ -1002,9 +934,7 @@
       addTaskModal.classList.add("open");
     }
 
-    function closeAddTaskModal() {
-      addTaskModal.classList.remove("open");
-    }
+    function closeAddTaskModal() { addTaskModal.classList.remove("open"); }
 
     addTaskColForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1012,17 +942,7 @@
       const title = document.getElementById("taskColTitle").value.trim();
       const maxScore = Number(document.getElementById("taskColMax").value) || 10;
       const date = document.getElementById("taskColDate").value;
-      const yr = filterYear.value === "ALL" ? "ALL" : filterYear.value;
-
-      taskColumns.push({
-        colId: `col-${Date.now()}`,
-        category,
-        title,
-        maxScore,
-        date,
-        year: yr
-      });
-
+      taskColumns.push({ colId: `col-${Date.now()}`, category, title, maxScore, date, year: "ALL" });
       activeCategory = category;
       saveAllCache();
       closeAddTaskModal();
@@ -1038,26 +958,18 @@
       renderAll();
     }
 
-    /* Per-Year Daily Attendance */
     function openAttendanceModal() {
-      if (students.length === 0) {
-        alert("Please add at least one student first.");
-        return;
-      }
-      if (filterYear.value !== "ALL") {
-        attYearSelect.value = filterYear.value;
-      }
+      if (students.length === 0) return alert("Please add at least one student first.");
+      if (filterYear.value !== "ALL") attYearSelect.value = filterYear.value;
       renderRollCall();
       attendanceModal.classList.add("open");
     }
 
-    function closeAttendanceModal() {
-      attendanceModal.classList.remove("open");
-    }
+    function closeAttendanceModal() { attendanceModal.classList.remove("open"); }
 
     function getRollCallStudents() {
       const yr = attYearSelect.value;
-      const list = yr === "ALL" ? [...students] : students.filter(s => s.year === yr);
+      const list = yr === "ALL" ? [...students] : students.filter(s => String(s.year || "").trim() === yr);
       return list.sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
     }
 
@@ -1065,7 +977,6 @@
       const yr = attYearSelect.value;
       const date = attDateInput.value;
       const classStudents = getRollCallStudents();
-
       const loggedCount = classStudents.filter(s =>
         attendance.some(a => String(a.studentId) === String(s.id) && String(a.date) === String(date))
       ).length;
@@ -1075,7 +986,6 @@
         <span><strong>Date:</strong> ${date || "Select a date"}</span>
         <span><strong>Saved for date:</strong> ${loggedCount} / ${classStudents.length}</span>
       `;
-
       saveRollCallBtn.disabled = isBusy || classStudents.length === 0;
 
       attTbody.innerHTML = classStudents.length === 0
@@ -1097,9 +1007,7 @@
                     <option value="Absent" ${status === "Absent" ? "selected" : ""}>Absent</option>
                   </select>
                 </td>
-                <td>
-                  <input type="text" data-role="note" value="${note.replace(/"/g, "&quot;")}" placeholder="Optional note" />
-                </td>
+                <td><input type="text" data-role="note" value="${note.replace(/"/g, "&quot;")}" placeholder="Optional note" /></td>
                 <td>${s.daysLate ?? 0}L · ${s.daysExcused ?? 0}E · ${s.daysAbsent ?? 0}A</td>
               </tr>
             `;
@@ -1107,9 +1015,7 @@
     }
 
     function markAllRollCallPresent() {
-      attTbody.querySelectorAll('select[data-role="status"]').forEach(sel => {
-        sel.value = "Present";
-      });
+      attTbody.querySelectorAll('select[data-role="status"]').forEach(sel => { sel.value = "Present"; });
     }
 
     function recalculateAttendanceTotals(studentId) {
@@ -1125,7 +1031,6 @@
     attendanceForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isBusy) return;
-
       const yr = attYearSelect.value;
       const date = attDateInput.value;
       if (!date) return;
@@ -1134,5 +1039,189 @@
       if (rows.length === 0) return;
 
       const baseId = Date.now();
-      const newRecords = rows.map((tr, idx) => {
-        const sidRaw = tr.getAttribute("data-student-id");
+      const newRecords = rows.map((tr, idx) => ({
+        recordId: baseId + idx,
+        studentId: tr.getAttribute("data-student-id"),
+        date,
+        status: tr.querySelector('select[data-role="status"]').value,
+        note: tr.querySelector('input[data-role="note"]').value.trim()
+      }));
+
+      const targetIds = new Set(newRecords.map(r => String(r.studentId)));
+      attendance = attendance
+        .filter(a => !(targetIds.has(String(a.studentId)) && String(a.date) === String(date)))
+        .concat(newRecords);
+
+      const updatedStudents = newRecords.map(r => recalculateAttendanceTotals(r.studentId)).filter(Boolean);
+      saveAllCache();
+      renderAll();
+
+      try {
+        setBusy(true, `Saving ${yr} attendance for ${date}...`);
+        await sendToSheet({ action: "saveYearAttendance", date, records: newRecords, students: updatedStudents });
+        setBusy(false, `Saved attendance for ${yr} on ${date}.`);
+      } catch (err) {
+        setBusy(false, `Saved locally (${err.message})`);
+      }
+    });
+
+    studentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isBusy) return;
+      const newStudent = {
+        id: Date.now(),
+        no: Number(document.getElementById("studentNo").value),
+        fullName: document.getElementById("fullName").value.trim(),
+        nickname: document.getElementById("nickname").value.trim(),
+        year: document.getElementById("yearLevel").value,
+        daysLate: 0, daysExcused: 0, daysAbsent: 0,
+        performance: 0, coursework: 0, homework: 0, quizzes: 0, project: 0, finalExam: 0
+      };
+      newStudent.finalGrade = calcFinal(newStudent);
+      newStudent.letter = getLetterGrade(newStudent.finalGrade);
+
+      students.push(newStudent);
+      saveAllCache();
+      studentForm.reset();
+      document.getElementById("yearLevel").value = newStudent.year;
+      renderAll();
+
+      try {
+        setBusy(true, `Saving ${newStudent.fullName} to Google Sheets...`);
+        await sendToSheet({ action: "add", student: newStudent });
+        setBusy(false, `Saved ${newStudent.fullName} to Google Sheets.`);
+      } catch (err) {
+        setBusy(false, `Saved locally (${err.message})`);
+      }
+    });
+
+    async function deleteStudent(id) {
+      if (isBusy) return;
+      const st = students.find(s => String(s.id) === String(id));
+      if (!st || !confirm(`Delete ${st.fullName}?`)) return;
+      students = students.filter(s => String(s.id) !== String(id));
+      tasks = tasks.filter(t => String(t.studentId) !== String(id));
+      attendance = attendance.filter(a => String(a.studentId) !== String(id));
+      saveAllCache();
+      renderAll();
+      try {
+        setBusy(true, `Deleting ${st.fullName}...`);
+        await sendToSheet({ action: "delete", id: st.id });
+        setBusy(false, `Deleted ${st.fullName}.`);
+      } catch (err) {
+        setBusy(false, `Deleted locally (${err.message})`);
+      }
+    }
+
+    async function clearAllStudents() {
+      if (isBusy || students.length === 0) return;
+      if (!confirm("Delete all students, tasks, and attendance?")) return;
+      students = []; tasks = []; attendance = []; taskColumns = [];
+      saveAllCache();
+      renderAll();
+      try {
+        setBusy(true, "Clearing Google Sheets...");
+        await sendToSheet({ action: "clear" });
+        setBusy(false, "Cleared all records.");
+      } catch (err) {
+        setBusy(false, `Cleared locally (${err.message})`);
+      }
+    }
+
+    async function sendToSheet(payload) {
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Sheet sync failed");
+      return data;
+    }
+
+    async function loadFromSheet() {
+      renderAll();
+      setBusy(true, "Syncing with Google Sheets...");
+      try {
+        const res = await fetch(WEB_APP_URL);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || "Failed to load sheet data");
+
+        if (Array.isArray(data.students)) {
+          students = data.students.map(s => ({
+            ...s,
+            id: String(s.id),
+            year: String(s.year || "").trim()
+          }));
+        }
+        if (Array.isArray(data.tasks)) {
+          tasks = data.tasks.map(t => ({
+            ...t,
+            studentId: String(t.studentId),
+            category: String(t.category || "homework").trim(),
+            title: String(t.title || "Task").trim()
+          }));
+
+          const existingKeys = new Set(taskColumns.map(c => `${c.category}::${c.title}::${c.maxScore}`));
+          tasks.forEach(t => {
+            const mx = Number(t.maxScore) || 10;
+            const k = `${t.category}::${t.title}::${mx}`;
+            if (!existingKeys.has(k)) {
+              taskColumns.push({
+                colId: `col-${t.category}-${encodeURIComponent(t.title)}`,
+                category: t.category,
+                title: t.title,
+                maxScore: mx,
+                date: t.date || "",
+                year: "ALL"
+              });
+              existingKeys.add(k);
+            }
+          });
+        }
+        if (Array.isArray(data.attendance)) {
+          attendance = data.attendance.map(a => ({
+            ...a,
+            studentId: String(a.studentId)
+          }));
+        }
+
+        saveAllCache();
+        renderAll();
+        setBusy(false, `Synced with Google Sheets (${students.length} student${students.length === 1 ? "" : "s"}).`);
+      } catch (err) {
+        renderAll();
+        setBusy(false, `Showing cached data (${err.message}).`);
+      }
+    }
+
+    function exportCSV() {
+      const rows = [[
+        "No", "Full Name", "Nickname", "Year Level",
+        "Late (78)", "Excused (78)", "Absent (78)",
+        "Perf. (10%)", "Coursework (10%)", "Homework (10%)",
+        "Quizzes (20%)", "Project (10%)", "Final Exam (40%)",
+        "Final Grade", "Letter", "Status"
+      ]];
+      students.forEach(s => {
+        const fg = calcFinal(s);
+        rows.push([
+          s.no ?? "", `"${s.fullName}"`, `"${s.nickname || ""}"`, s.year,
+          s.daysLate ?? 0, s.daysExcused ?? 0, s.daysAbsent ?? 0,
+          s.performance ?? 0, s.coursework ?? 0, s.homework ?? 0,
+          s.quizzes ?? 0, s.project ?? 0, s.finalExam ?? 0,
+          fg, getLetterGrade(fg), fg >= 60 ? "Passed" : "Needs Support"
+        ]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "semester-one-scores.csv";
+      a.click();
+    }
+
+    loadFromSheet();
+  </script>
+</body>
+</html>
